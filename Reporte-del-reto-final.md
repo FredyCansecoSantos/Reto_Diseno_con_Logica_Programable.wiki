@@ -6,4 +6,11 @@ El bloque de: Diseño con lógica programable tiene como objetivo el diseñar un
 
 En la siguiente publicación se describe la funcionalidad de la integración del reto final, que consta de una animación realizada en el entorno de processing, que mediante el protocolo de comunicación SPI y UART logra comunicar un periférico de salida (acelerómtero ADXL345) con el soft-core Picoblaze integrado en la tarjeta FPGA de Xilinx llamada "Arty", para así enviar los datos correspondientes a la computadora, y de la computadora al entorno de animación.
 
-Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema integrado mediante un diagrama de bloques, en los cuales se colocaron los componentes necesarios, tales como: el 
+
+## Desarrollo: 
+
+Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema integrado mediante un diagrama de bloques, en los cuales se colocaron los componentes considerados como necesarios, tales como: el bloque de Picoblaze, el bloque del módulo UART, el bloque de módulo SPI, el bloque de registro de entrada y el bloque de multiplexor. Una vez ya hecho el diagrama se procedió a   
+
+
+## Conclusión:
+

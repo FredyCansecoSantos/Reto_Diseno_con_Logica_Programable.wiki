@@ -9,14 +9,27 @@ En la siguiente publicación se describe la funcionalidad de la integración del
 
 ## Desarrollo: 
 
-Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema integrado mediante un diagrama de bloques (Observe la imágen de abajo), en los cuales se colocaron los componentes considerados como necesarios, tales como: el bloque de Picoblaze, el bloque del módulo UART, el bloque de módulo SPI, el bloque de registro de entrada y el bloque de multiplexor. 
+Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema, integrado mediante un diagrama de bloques (Observe la imágen de abajo), en los cuales se colocaron los componentes considerados como necesarios, tales como: el bloque de Picoblaze, el bloque del módulo UART, el bloque de módulo SPI, el bloque de registro de entrada y el bloque de multiplexor. 
 
 
 ![Diagrama de bloques](https://user-images.githubusercontent.com/100893800/158853794-1f24a041-ddab-4478-b5ee-a1426f47b523.png)
 
 
+Una vez ya hecho el diagrama se procedió a hacer el proyecto en el entorno de Vivado, en dicho entorno de programación se cargaron los programas correspondientes (Los archivos se encuentran en el apartado de <Code> en este mismo repositorio de Git Hub) para la generación de nuestro "Top_Level" que al tratarse de un diseño de bloques es el bloque que mayor jerarquía posee. Posteriormente se declaró cada uno de los puertos necesarios dentro de nuestro "Top_Level" que pueden ser vistos en el fragmento de código de abajo.
 
-Una vez ya hecho el diagrama se procedió a   
+```c 
+   entity Top_Level is
+     Port ( clk : in std_logic;
+         rst : in std_logic;
+         MISO : in std_logic;
+         sclk : buffer std_logic; 
+         ss_n : buffer std_logic_vector(0 downto 0);  
+         MOSI : out std_logic;
+         rx : in std_logic;
+         tx : out std_logic );
+   end Top_Level;
+
+```
 
 
 ## Conclusión:

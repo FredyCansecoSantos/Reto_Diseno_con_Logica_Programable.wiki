@@ -471,3 +471,4 @@ Fue gracias a este proyecto y al bloque en general que se pudieron adquirir cono
 
 
 ## Enlace a video descriptivo sobre el proyecto final:
+https://drive.google.com/file/d/1Re0Ar7E-Y3r-qvyGpzcGMyGfWdt6I5Cr/view?usp=sharing

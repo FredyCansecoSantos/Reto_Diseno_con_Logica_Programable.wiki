@@ -88,7 +88,72 @@ component modulo_uart is
                       TX : out STD_LOGIC;
                       RX : in STD_LOGIC);
 end component;
-
 ```
+Posterior a esto declaramos las señales que necesitamos para crear el "alambrado" entre los componentes, este "alambrado" se realizó con ayuda del diagrama de bloques visto anteriormente. A continuación en el próximo fragmento de código se mostrará el "alambrado" del proyecto.
+
+```c 
+   -- Declaración de Señales
+   --Señal entre PORT ID's
+   signal puerto_ID :  std_logic_vector(7 downto 0);
+   --Señal entre el Out de picoblaze y la entrada de UART
+   signal input_puertos : std_logic_vector(7 downto 0);
+   signal write :  std_logic;
+   signal dato1_MUX : std_logic_vector(7 downto 0);
+   signal dato2_MUX : std_logic_vector(7 downto 0);
+   signal puerto_D :  std_logic_vector(7 downto 0);
+   signal puerto_Q :  std_logic_vector(7 downto 0);
+
+
+begin
+ 
+ puerto_D <= dato1_MUX when (puerto_ID(6) = '1') else
+ dato2_MUX when (puerto_ID(4) = '1') else
+ (others => '0');
+ 
+ 
+ 
+  moduloSPI : modulo_spi port map(
+		                                CLK => clk,
+                                        RST => rst,
+                                        PORT_ID => puerto_ID,
+                                        OUTPUT_PORT => dato1_MUX,
+                                        MISO => MISO,                  
+                                        SCLK => sclk,                   
+                                        SS_N => ss_n,
+                                        MOSI => MOSI );
+    
+  registroPuertoEntrada : registro_puerto_entrada port map(
+		                                 CLK => clk,
+                                         RST => rst,
+                                         D  => puerto_D,
+                                         Q =>  puerto_Q );
+                                         
+  moduloUART : modulo_uart port map(
+		                                CLK => clk,
+                                        RST => rst,
+                                        --pines de comunicación con PicoBlaze
+                                        PORT_ID => puerto_ID,
+                                        INPUT_PORT => input_puertos,
+                                        OUTPUT_PORT => dato2_MUX,
+                                        WRITE_STROBE => write,
+                                        --pines de comunicación serial
+                                        TX => tx,
+                                        RX => rx);
+                                    
+                                        
+  modulo_PICO_BLAZE : embedded_kcpsm6 port map (                   
+                                        in_port => puerto_Q,
+                                        out_port => input_puertos,
+                                        port_id => puerto_ID,
+                                        write_strobe => write,
+                                        clk => clk,
+                                        rst => rst);
+
+ end Behavioral;
+```
+
+
+
+
 ## Conclusión:
 

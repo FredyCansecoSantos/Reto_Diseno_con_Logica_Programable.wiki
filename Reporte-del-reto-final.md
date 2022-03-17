@@ -151,7 +151,7 @@ begin
 
  end Behavioral;
 ```
-Una vez realizadas las conexiones pertinentes entre los diferentes componentes procedemos a crear nuestro archivo en lenguaje ensamblador, en el cual le programos la lógica necesaria para que mediante el protocolo SPI pueda recopilar los datos que el sensor acelerómetro ADXL345 envía en cada interacción, luego de esto el protocolo UART se encarga de que los datos recopilados se envíen a nuestra computadora sin modificaciones para que el entorno de programación Processing pueda trabajar con ellos.
+Una vez realizadas las conexiones pertinentes entre los diferentes componentes procedemos a crear nuestro archivo en lenguaje ensamblador, en el cual le programamos la lógica necesaria para que mediante el protocolo SPI pueda recopilar los datos que el sensor acelerómetro ADXL345 envía en cada interacción, luego de esto el protocolo UART se encarga de que los datos recopilados se envíen a nuestra computadora sin modificaciones para que el entorno de programación Processing pueda trabajar con ellos.
 
 ```c 
    ;puertos del UART
@@ -213,6 +213,13 @@ Una vez realizadas las conexiones pertinentes entre los diferentes componentes p
 
 
 ```
+Una vez creada la interacción entre nuestros distintos componentes junto con el programa en lenguaje ensablador pasamos a generar la animación en Processing, esto lo haremos utilizando una librería especial para la comunicación serial entre la computadora y nuestra tarjeta Arty, luego de esto leeremos los datos mediante una variable declarada como entero, esta variable nos ayudará a generar una serie de condicionales, en los cuales podremos mover como decidamos a nuestro personaje dentro de nuestro entorno de animación.
+
+```c 
+
+
+```
+
 
 ## Conclusión:
 

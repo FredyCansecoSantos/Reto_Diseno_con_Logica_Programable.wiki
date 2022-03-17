@@ -283,6 +283,186 @@ Una vez creada la interacción entre nuestros distintos componentes junto con el
 }
 
 ```
+Segunda parte del código: En esta segunda parte del código de animación es en donde se crea la clase que generará al objeto jugador, además de generar las condicionales del movimiento que nuestro personaje tendrá, se programó para que en un intervalo de entre 100 y 255 en el eje x se desplazara hacia la derecha y en un intervalo de entre  0 y 30 se desplazara hacia la izquierda. 
+
+```c 
+class Player {
+  int x,y;
+  float xSpeed,ySpeed;
+  float accel,deccel;
+  float maxXspd,maxYspd;
+  float xSave,ySave;
+  int xRep,yRep;
+  float gravity;
+  float state;
+  float stateRate;
+  float stateShift;
+  int charXShift;
+  int charYShift;
+  int pace;
+  
+  Player(int _x, int _y ) {
+    x = _x;
+    y = _y;
+    xSpeed = 0;
+    ySpeed = 0;
+    accel = 0.1;
+    deccel = 0.10;
+    maxXspd = 2;
+    maxYspd = 12;
+    xSave = 0;
+    ySave = 0;
+    xRep = 0;
+    yRep = 0;
+    gravity = 0.3;
+    stateRate = .3;
+    stateShift = 2;
+    charXShift = 22;
+    charYShift = 42;
+    pace = 2;
+  }
+  
+  void update() {
+    
+    if (( inByte >= 100 ) && (inByte <= 255 )){
+      xSpeed += accel;
+      if ( xSpeed > maxXspd ) {
+        xSpeed = maxXspd;
+      }
+      state = state + stateRate;
+            if (state >2) {
+            state =  stateRate;
+           }
+    }
+    
+      else if (( inByte >= 0 ) && (inByte <= 30 )){
+      xSpeed -= accel;
+      if ( xSpeed < -maxXspd ) {
+        xSpeed = -maxXspd;
+      }
+      state = state - stateRate;
+            if (state <-2) {
+            state = - stateRate;
+           }
+    }
+    
+    else { //neither right or left pressed, decelerate
+      state = 0;
+      if ( xSpeed > 0 ) {
+        xSpeed -= deccel;
+        if ( xSpeed < 0 ) {
+           xSpeed = 0;
+        }
+      }
+      if ( xSpeed < 0 ) {
+        xSpeed += deccel;
+        if ( xSpeed > 0 ) {
+           xSpeed = 0;
+        }
+      }
+    }
+     
+    
+    
+    
+    ySpeed += gravity;
+    
+    int signX = (xSpeed<0) ? -pace : pace;
+    int signY = (ySpeed<0) ? -pace : pace;
+                 println("signX is" + signX);
+                 println("signY is" + signY);
+        
+    xRep += floor(abs(xSpeed));
+    yRep += floor(abs(ySpeed));
+                 println(xRep);
+                 println("yRep is" + yRep);             
+                 
+    for ( ; yRep > 0; yRep-- ) {
+      if ( place_free(x,y+signY) && place_free(x+charXShift,y+signY)) {
+        y += signY;
+      }
+      else {
+        ySpeed = 0;
+      }
+    }
+    
+    
+    for ( ; xRep > 0; xRep-- ) {
+      if ( place_free(x+signX,y-charYShift) && place_free(x+signX,y) ) {
+        x += signX;
+        if(x == 490){
+          x=-10;
+        }
+        
+        else if(x == -20){
+          x=480;
+        }
+    }
+    else{
+      xSpeed = 0;
+    }
+  }
+  
+  }
+  void display() {
+    if (state <0 && state >=-1){
+     PImage izq_1;
+     izq_1 = loadImage("izq_1.png");//loadImage("lefta.png");
+     image(izq_1, x, y-charYShift);
+     
+    }
+    
+    
+    if (state <-1 && state >=-2){
+     PImage izq_2;
+     izq_2 = loadImage("izq_2.png");//loadImage("lefta.png");
+     image(izq_2, x, y-charYShift);
+     
+    }
+    
+   
+     else if (state <-2 && state >=-3){ 
+     PImage izq_3;
+     izq_3 = loadImage("izq_3.png");//loadImage("leftb.png");
+     image(izq_3, x, y-charYShift);
+    }
+    
+   
+      else if (state >0 && state <=1){
+      PImage der_1;
+     der_1 = loadImage("der_1.png");//loadImage("righta.png");
+     image(der_1, x,y-charYShift);
+     
+    }
+    
+
+     else if (state >1 && state <=2){
+     PImage der_2;
+     der_2 = loadImage("der_2.png");//loadImage("rightb.png");
+     image(der_2, x, y-charYShift);
+     
+    }
+    
+    
+     else if (state >1 && state <=2){
+     PImage der_3;
+     der_3 = loadImage("der_3.png");//loadImage("rightb.png");
+     image(der_3, x, y-charYShift);
+    }
+    
+ 
+    else if(state == 0){
+     PImage frente_izq;
+     frente_izq = loadImage("frente_ider.png");//loadImage("still.png");
+     image(frente_izq, x, y-charYShift);
+    }  
+  }
+}
+```
+El resultado final del proyecto fue una animación basada en el conocido videojuego de Mario Bros, en el cual un personaje se desplaza en varias direcciones para sortear obstáculos y rescatar a una princesa en un castillo, dicha animación inspirada en el anterior personaje la podemos ver en la siguiente imágen:  
+
+![Animacion_Mario](https://user-images.githubusercontent.com/100893800/158901947-0791cebb-8dd3-4945-9b54-3a98ff6b3f92.png)
+
 
 
 ## Conclusión:

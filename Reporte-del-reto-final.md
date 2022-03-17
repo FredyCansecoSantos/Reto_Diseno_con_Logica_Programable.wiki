@@ -30,7 +30,65 @@ Una vez ya hecho el diagrama se procedió a hacer el proyecto en el entorno de V
    end Top_Level;
 
 ```
+Justo depués de esto comenzamos a declaramos a cada uno de los componentes a utilizar en el proyecto, dichos componentes pueden ser vistos en el fragmento de código de abajo:
+
+```c 
+
+-- Componente del módulo SPI
+   component modulo_spi is
+    Port (         CLK : in STD_LOGIC;
+                   RST : in STD_LOGIC;
+               PORT_ID : in STD_LOGIC_VECTOR (7 downto 0);
+           OUTPUT_PORT : out STD_LOGIC_VECTOR (7 downto 0);
+                  MISO : in  STD_LOGIC;                     
+                  SCLK : buffer STD_LOGIC;                      
+                  SS_N : buffer STD_LOGIC_VECTOR(0 DOWNTO 0);  
+                  MOSI : out    STD_LOGIC);
+    end component;
 
 
+-- Componente del módulo de registro 
+    component registro_puerto_entrada is
+	 generic(
+				n : integer := 8			
+	 );
+    Port ( 
+			  CLK  : in  STD_LOGIC;
+              RST  : in  STD_LOGIC;
+                D  : in  STD_LOGIC_VECTOR(n-1 downto 0);
+                Q  : out STD_LOGIC_VECTOR(n-1 downto 0)
+          );
+end component;
+-- Componente del módulo embedded_kcpsm6
+component embedded_kcpsm6 is
+  port (                   
+                             in_port : in std_logic_vector(7 downto 0);
+                            out_port : out std_logic_vector(7 downto 0);
+                             port_id : out std_logic_vector(7 downto 0);
+                        write_strobe : out std_logic;
+                      --k_write_strobe : out std_logic;
+                        -- read_strobe : out std_logic;
+                           --interrupt : in std_logic;
+                       --interrupt_ack : out std_logic;
+                           --    sleep : in std_logic;
+                                 clk : in std_logic;
+                                 rst : in std_logic);
+end component;
+-- Componente del módulo UART
+component modulo_uart is
+    Port ( 
+                     CLK : in STD_LOGIC;
+                     RST : in STD_LOGIC;
+                     --pines de comunicación con PicoBlaze
+                 PORT_ID : in STD_LOGIC_VECTOR (7 downto 0);
+              INPUT_PORT : in STD_LOGIC_VECTOR (7 downto 0);
+             OUTPUT_PORT : out STD_LOGIC_VECTOR (7 downto 0);
+            WRITE_STROBE : in STD_LOGIC;
+                      --pines de comunicación serial
+                      TX : out STD_LOGIC;
+                      RX : in STD_LOGIC);
+end component;
+
+```
 ## Conclusión:
 

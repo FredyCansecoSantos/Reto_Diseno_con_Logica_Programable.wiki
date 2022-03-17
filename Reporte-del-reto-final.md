@@ -459,7 +459,7 @@ class Player {
   }
 }
 ```
-El resultado final del proyecto fue una animación basada en el conocido videojuego de Mario Bros, en el cual un personaje se desplaza en varias direcciones para sortear obstáculos y rescatar a una princesa en un castillo, dicha animación inspirada en el anterior personaje la podemos ver en la siguiente imágen:  
+El resultado final del proyecto fue una animación basada en el conocido videojuego de Mario Bros, en el cual un personaje se desplaza en varias direcciones para sortear obstáculos y enemigos, para así rescatar a una princesa en un castillo, dicha animación inspirada en el anterior personaje la podemos ver en la siguiente imagen:  
 
 ![Animacion_Mario](https://user-images.githubusercontent.com/100893800/158901947-0791cebb-8dd3-4945-9b54-3a98ff6b3f92.png)
 
@@ -467,3 +467,4 @@ El resultado final del proyecto fue una animación basada en el conocido videoju
 
 ## Conclusión:
 
+Fue gracias a este proyecto y al bloque en general que se pudieron adquirir conocimientos imprescindibles sobre la contrucción y el funcionamiento en materia de la lógica programable, se pudo comprender cómo es que un procesador puede operar a muy bajo nivel pues con las prácticas desarrolladas se pudo comunicar de una manera directa con el mismo, además de poder llegar a comprender los diferentes protocolos de comunicación, sus características, sus aplicaciones, sus ventajas y desventajas. Asímismo se adquirió conocimiento sobre el diseño jerárquico que es crucial al momento del diseño de sistemas digitales complejos.

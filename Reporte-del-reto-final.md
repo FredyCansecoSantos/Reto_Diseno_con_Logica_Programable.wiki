@@ -9,7 +9,7 @@ En la siguiente publicación se describe la funcionalidad de la integración del
 
 ## Desarrollo: 
 
-Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema integrado mediante un diagrama de bloques, en los cuales se colocaron los componentes considerados como necesarios, tales como: el bloque de Picoblaze, el bloque del módulo UART, el bloque de módulo SPI, el bloque de registro de entrada y el bloque de multiplexor. 
+Comenzando con la elaboración del proyecto tuvimos que hacer un bosquejo de nuestro sistema integrado mediante un diagrama de bloques (Observe la imágen de abajo), en los cuales se colocaron los componentes considerados como necesarios, tales como: el bloque de Picoblaze, el bloque del módulo UART, el bloque de módulo SPI, el bloque de registro de entrada y el bloque de multiplexor. 
 
 
 ![Diagrama de bloques](https://user-images.githubusercontent.com/100893800/158853794-1f24a041-ddab-4478-b5ee-a1426f47b523.png)

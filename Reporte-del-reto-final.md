@@ -216,7 +216,71 @@ Una vez realizadas las conexiones pertinentes entre los diferentes componentes p
 Una vez creada la interacción entre nuestros distintos componentes junto con el programa en lenguaje ensablador pasamos a generar la animación en Processing, esto lo haremos utilizando una librería especial para la comunicación serial entre la computadora y nuestra tarjeta Arty, luego de esto leeremos los datos mediante una variable declarada como entero, esta variable nos ayudará a generar una serie de condicionales, en los cuales podremos mover como decidamos a nuestro personaje dentro de nuestro entorno de animación.
 
 ```c 
+  import processing.serial.*; 
+  import processing.sound.*;
 
+  Serial port;  // Create object from Serial class
+  int val;      // Data received from the serial port 
+  char inByte;
+
+  SoundFile file;
+
+  String audioName = "Super Mario medley.mp3";
+  String path;
+
+  final int WIDTH = 50;
+  final int HEIGHT = 60;
+  int[][] level = new int[HEIGHT][WIDTH];
+
+  Player p1;
+ 
+  //booleans for key presses to get a simple yes or no press and
+  //to not have to worry about the a,aaaaaaaaaaaaa thing
+  boolean right = false, left = false, up = false;
+ 
+ //SETUP/////////////////////////////
+  void setup() {
+  size(500,253);
+  p1 = new Player(WIDTH*1,HEIGHT*1);
+  
+   path = sketchPath(audioName);
+  file = new SoundFile(this, path);
+  file.play();
+  port = new Serial(this, "COM5", 115200); 
+  
+  }//END SETUP//////////////////////////
+ //DRAW///////////////////////////////
+
+
+  void draw() {
+
+  if (0 < port.available()) {  // If data is available to read,
+    
+    inByte = port.readChar();
+    
+  }
+  
+  //PImage es un tipo de dato que almacena imagenes
+  PImage bck;
+  
+  //Cargamos a una variable la imagen
+  bck = loadImage("Super Mario 1.png");
+  
+  //Asignamos esa variable al fondo
+  background(bck);
+  p1.display();
+  p1.update();
+  
+}
+//END DRAW///////////////////////////
+  boolean place_free(int xx,int yy) {
+   xx = int(floor(xx));
+   yy = int(floor(yy));
+  if (yy < height-height/8) {
+      return true;
+  }
+  return false;
+}
 
 ```
 

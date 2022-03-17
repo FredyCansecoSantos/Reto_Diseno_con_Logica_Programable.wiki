@@ -468,3 +468,6 @@ El resultado final del proyecto fue una animación basada en el conocido videoju
 ## Conclusión:
 
 Fue gracias a este proyecto y al bloque en general que se pudieron adquirir conocimientos imprescindibles sobre la construcción y el funcionamiento en materia de la lógica programable, se pudo comprender cómo es que un procesador softcore puede operar a muy bajo nivel pues con las prácticas desarrolladas se pudo comunicar de una manera directa con el mismo, además de poder llegar a comprender los diferentes protocolos de comunicación, sus características, sus aplicaciones, sus ventajas y desventajas. Asímismo se adquirió conocimiento sobre el diseño jerárquico que es crucial al momento del diseño de sistemas digitales complejos.
+
+
+## Enlace a video descriptivo sobre el proyecto final:
